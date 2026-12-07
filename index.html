@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zine Maker 2 · v14</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zine Maker 2 · v15</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#111;--paper:#f1ecdc;--card:#fffdf4;--bg:#d9d2bf;--red:#c4161c;--tw:'UI Typewriter','Special Elite','Courier New',monospace;--hd:'UI Headline',Anton,Impact,sans-serif;--mk:'UI Marker','Permanent Marker',cursive}
@@ -152,7 +152,7 @@ select:disabled{opacity:.55}
 <div id="app">
 <aside>
 <div class="sclose"><b>Settings</b><button id="sclose">Done</button></div>
-<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2 · v14<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
+<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2 · v15<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
 <div id="fmtrow"><label>Zine format</label><select id="fmt"><option value="mini8">8-page mini-zine (1 side, 1 cut)</option><option value="card4">4-page folded card (1 side, no cuts)</option><option value="half4">4-page half-fold booklet (2 sides, no cuts)</option><option value="tri6">6-page tri-fold (2 sides, no cuts)</option></select></div>
 <div><label>Paper</label><select id="paper"><option value="shop">Print shop (flat pages)</option><option value="letter">US Letter</option><option value="legal">US Legal</option><option value="tabloid">Tabloid</option><option value="a4">A4</option><option value="a3">A3</option></select></div>
 <div><label>Page size</label><select id="size"></select><div class="row" id="cust" style="margin-top:10px" hidden><input type="number" id="cw" step="any" min="1" aria-label="Width in inches"><input type="number" id="ch" step="any" min="1" aria-label="Height in inches"></div><div class="note" id="sznote" style="margin-top:8px" hidden>Home printer zines print on one sheet, exactly like the Folded sheet view. The page size comes from the zine format. For other page sizes, choose Print shop.</div></div>
@@ -167,8 +167,8 @@ select:disabled{opacity:.55}
 <div class="dl"><button id="setb" class="monly">⚙ Settings</button><button id="how" style="width:100%;margin-bottom:14px;height:50px">How to fold it</button><button class="hot" id="dl">Download PDF</button></div>
 </aside>
 <main>
-<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2 · v14<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
-<div id="drop">Drop photos here <button id="pick">Choose files</button><input type="file" id="file" multiple accept="image/jpeg,image/png" hidden></div>
+<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2 · v15<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
+<div id="drop">Drop photos here <button id="pick">Choose files</button><input type="file" id="file" multiple accept="image/*" hidden></div>
 <div class="bar"><button id="blank">+ Blank page</button><button id="newp">New project</button><button id="helpbtn">? Help</button><button id="aboutbtn">About</button><span class="sp"></span><label class="plain" id="szl" hidden>Preview size <input type="range" id="sz" min="280" max="1800" step="10" value="800" style="width:130px"><button id="szfit" style="padding:4px 10px;font-size:15px">Fit screen</button></label><button data-v="pages" class="on">Pages</button><button data-v="sheet" id="sheetTab">Folded sheet</button></div>
 <p id="info"></p><div id="grid"></div>
 </main>
@@ -350,21 +350,29 @@ g.ondrop=e=>{const c=e.target.closest('.card');if(c&&c.dataset.i&&from!=null){co
 g.onclick=e=>{if(e.target.dataset.mv){e.stopPropagation();return movePage(+e.target.dataset.ref,+e.target.dataset.mv)}const x=e.target.dataset.x;if(x!=null){items.splice(+x,+e.target.closest('.card').dataset.n||1);return render()}
  const c=e.target.closest('.card'),fr=e.target.closest('[data-r]');if(c&&c.dataset.i){const r=fr?+fr.dataset.r:+c.dataset.i;ti=-1;ei=r;$('ed').hidden=false;edr();}};
 function exifRot(b){try{const v=new DataView(b);if(v.getUint16(0)!=0xFFD8)return 1;let o=2;while(o<v.byteLength-4){const m=v.getUint16(o),l=v.getUint16(o+2);if(m==0xFFE1&&v.getUint32(o+4)==0x45786966){const t=o+10,le=v.getUint16(t)==0x4949,g16=x=>v.getUint16(x,le),g32=x=>v.getUint32(x,le),ifd=t+g32(t+4),n=g16(ifd);for(let i=0;i<n;i++){const e=ifd+2+i*12;if(g16(e)==0x0112)return g16(e+8)}return 1}if((m&0xFF00)!=0xFF00)return 1;o+=2+l}}catch(x){}return 1}
-async function load(f){let bytes=await f.arrayBuffer(),url=URL.createObjectURL(f),im=new Image();im.src=url;await im.decode();
- if(f.type=='image/jpeg'&&exifRot(bytes)>1){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
-  const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(bl){URL.revokeObjectURL(url);bytes=await bl.arrayBuffer();url=URL.createObjectURL(bl)}}
- return{name:f.name,bytes,png:f.type=='image/png',url,iw:im.naturalWidth,ih:im.naturalHeight}}
+/* reading photos: works on older phones and tablets too, and says clearly when a photo can't be used */
+const readBuf=f=>f.arrayBuffer?f.arrayBuffer():new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('the file could not be read'));r.readAsArrayBuffer(f)});
+const sniff=b=>{const u=new Uint8Array(b,0,Math.min(8,b.byteLength));return u[0]==0xFF&&u[1]==0xD8?'jpeg':u[0]==0x89&&u[1]==0x50&&u[2]==0x4E&&u[3]==0x47?'png':''};
+const openImg=url=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('this browser cannot open this kind of picture'));im.src=url});
+const toBlob=(c,t,q)=>new Promise(r=>{if(c.toBlob)c.toBlob(r,t,q);else{const d=atob(c.toDataURL(t,q).split(',')[1]),u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i);r(new Blob([u],{type:t}))}});
+async function load(f){let bytes=await readBuf(f);if(!bytes||!bytes.byteLength)throw new Error('the file is empty or still downloading');
+ let kind=sniff(bytes),url=URL.createObjectURL(new Blob([bytes],{type:kind?'image/'+kind:(f.type||'image/*')})),im;
+ try{im=await openImg(url)}catch(x){URL.revokeObjectURL(url);throw x}
+ let iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;if(!iw||!ih)throw new Error('the picture has no size');
+ if(!kind||(kind=='jpeg'&&exifRot(bytes)>1)){/* other formats (HEIC, WebP, GIF…) or a rotated phone photo: save it as an upright JPEG */
+  const sc=Math.min(1,4096/Math.max(iw,ih)),c=document.createElement('canvas');c.width=Math.round(iw*sc);c.height=Math.round(ih*sc);const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(im,0,0,c.width,c.height);
+  const bl=await toBlob(c,'image/jpeg',.92);if(!bl)throw new Error('the picture is too big for this device');URL.revokeObjectURL(url);bytes=await readBuf(bl);url=URL.createObjectURL(bl);kind='jpeg';iw=c.width;ih=c.height}
+ return{name:f.name||('photo '+Date.now()),bytes,png:kind=='png',url,iw,ih}}
 async function add(fl){
- const fs=[...fl].filter(f=>/^image\/(jpeg|png)$/.test(f.type)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
- if(fl.length>fs.length)alert('Only JPEG and PNG files can be used. Export from Lightroom as JPEG.');
- const ls=[];for(const f of fs)ls.push(await load(f));
- if(pending){const m=new Map(ls.map(l=>[l.name,l])),miss=pending.pages.filter(p=>!p.blank&&!m.has(p.name)).length;
-  items=pending.pages.filter(p=>!(p.cv&&p.blank)).map(p=>p.blank?p:m.has(p.name)?{...m.get(p.name),...p}:null).filter(Boolean);pending=null;
-  if(miss)alert(miss+' photo(s) from the project were not selected and were skipped.')}
- else items.push(...ls);
- render();
+ const fs=[...(fl||[])].sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true}));
+ if(!fs.length){alert('No photos came through. If they are stored online (like Google Photos or iCloud), save them to the device first, then try again.');return}
+ const ls=[],bad=[];
+ for(let i=0;i<fs.length;i++){$('info').textContent=`Adding photo ${i+1} of ${fs.length}…`;
+  try{ls.push(await load(fs[i]))}catch(x){bad.push(`• ${fs[i].name||'a photo'}: ${x&&x.message||'unknown problem'}`)}}
+ items.push(...ls);render();
+ if(bad.length)alert(`${bad.length} of ${fs.length} photo${fs.length>1?'s':''} could not be added:\n\n${bad.join('\n')}\n\nTry saving ${bad.length>1?'them':'it'} as a JPEG and adding again.`);
 }
-$('pick').onclick=()=>$('file').click();$('file').onchange=e=>{add(e.target.files);e.target.value=''};
+$('pick').onclick=()=>$('file').click();$('file').onchange=e=>{const fl=[...(e.target.files||[])];e.target.value='';add(fl).catch(x=>alert('Could not add the photos: '+(x&&x.message||x)))};
 $('blank').onclick=()=>{items.push({blank:1});render()};
 addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('over')});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)$('drop').classList.remove('over')});
@@ -531,7 +539,7 @@ const INK={};let inkMode='';
 const inkKey=p=>p.url+'|'+inkMode;
 function srcOf(p){if(!inkMode||!p.url)return p.url;const e=INK[inkKey(p)];if(e&&e.url)return e.url;inkProc(p);return p.url}
 function inkProc(p){const k=inkKey(p);if(INK[k])return INK[k].prom;const e={},m=inkMode;
- e.prom=(async()=>{const im=new Image();im.src=p.url;await im.decode();
+ e.prom=(async()=>{const im=await openImg(p.url);
   const sc=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc));
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);
   const id=cx.getImageData(0,0,w,h),d=id.data,n=w*h,L=new Float32Array(n),hist=new Uint32Array(256);
@@ -547,7 +555,7 @@ function inkProc(p){const k=inkKey(p);if(INK[k])return INK[k].prom;const e={},m=
    else if(m=='thr'){for(let i=0;i<n;i++)L[i]=L[i]<.5?0:1}else png=false;
    for(let i=0;i<n;i++){const v=Math.round(Math.min(1,Math.max(0,L[i]))*255);d[i*4]=d[i*4+1]=d[i*4+2]=v;d[i*4+3]=255}cx.putImageData(id,0,0)}
   const blob=await new Promise(r=>cv.toBlob(r,png?'image/png':'image/jpeg',.9));
-  e.bytes=await blob.arrayBuffer();e.png=png;e.url=URL.createObjectURL(blob);return e})();
+  e.bytes=await readBuf(blob);e.png=png;e.url=URL.createObjectURL(blob);return e})();
  INK[k]=e;e.prom.then(()=>{if(inkMode==m){render();if(!$('ed').hidden)edv()}}).catch(()=>{});return e.prom}
 function clearInk(){for(const k in INK){if(INK[k].url)URL.revokeObjectURL(INK[k].url);delete INK[k]}}
 $('ink').onchange=e=>{inkMode=e.target.value;render();if(!$('ed').hidden)edv()};
@@ -566,7 +574,7 @@ $('setb').onclick=()=>document.body.classList.toggle('sopen');$('sclose').onclic
 /* help popup (uses the same box as the folding guide) */
 function helpBox(){const sec=(h,a)=>`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  $('htitle').textContent='Help';/*v*/
- $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 14. It turns your photos into a zine that prints on one sheet of paper and folds into a little book.</p>`
+ $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 15. It turns your photos into a zine that prints on one sheet of paper and folds into a little book.</p>`
  +sec('Getting started',[
   '<b>Add photos:</b> drag them onto "Drop photos here", or press <b>Choose files</b>. JPEG and PNG photos work. They go in order of their file names.',
   '<b>Change the order:</b> drag a page and drop it on another page. On a phone or tablet, tap the <b>◀ ▶</b> arrows on a page to move it.',
@@ -612,7 +620,7 @@ function helpBox(){const sec=(h,a)=>`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`
   '<b>The edges are cut off:</b> most home printers cannot print right to the edge. Add a <b>Thin</b> or <b>Small</b> border to keep photos away from the edges.',
   '<b>Too many pages:</b> one sheet holds 4, 6 or 8 pages, depending on the zine format. With more, you get more sheets, and each one folds into its own little zine. Remove pages, or pick a format that holds more.',
   '<b>Two-sided formats print the back upside down:</b> print again and switch between "Flip on short edge" and "Flip on long edge" in your print settings.',
-  '<b>A photo will not load:</b> only JPEG and PNG work. Save other photos as JPEG first.',
+  '<b>A photo will not load:</b> JPEG and PNG work everywhere. Other kinds (like HEIC or WebP) are turned into JPEG if your browser can open them. If a photo still won\'t add, the tool tells you why. Save it as a JPEG and try again. Photos that live only online (Google Photos, iCloud) need to be saved to the device first.',
   '<b>Some text is missing in the PDF:</b> the built-in fonts cannot show every character. Add a font file that has those characters.'])
  +(FEEDBACK_EMAIL?`<p>Found a problem or have an idea for Zine Maker? ${fbLink('✉ Send feedback')}.</p>`:'')+`<p>Press <b>About</b> to see the welcome note again.</p><p>Your work is not saved. Download the PDF before you close this page.</p><p>Zine Maker 2 is made by PawPaw and is free to use. If it helped you, <a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">buy me a coffee ☕</a>.</p>`;
  $('help').hidden=false;$('help').querySelector('.box').scrollTop=0}
@@ -629,7 +637,7 @@ function aboutBox(){$('htitle').textContent='Welcome to Zine Maker';
 <p>No accounts or ads, and your photos never leave your device. It works on computers, phones and tablets.</p>
 <p>It's a non-commercial project, made for the love of DIY publishing. If it helped you make something, a coffee keeps the updates coming.</p>
 <p>${BMCL}</p>${FEEDBACK_EMAIL?`<p>Found a problem or have an idea? ${fbLink('✉ Send feedback')}.</p>`:''}
-<p style="font-size:16px;opacity:.8">New here? Press <b>? Help</b> any time for a guide. Zine Maker 2, version 14.</p>`;
+<p style="font-size:16px;opacity:.8">New here? Press <b>? Help</b> any time for a guide. Zine Maker 2, version 15.</p>`;
  $('hdone').textContent='Start making';WELC=true;$('help').hidden=false;$('help').querySelector('.box').scrollTop=0}
 let WELC=false;$('hdone').onclick=()=>{$('help').hidden=true;$('hdone').textContent='Got it';if(WELC){WELC=false;try{localStorage.setItem('zm_welcomed','1')}catch(x){}}};
 $('aboutbtn').onclick=aboutBox;
