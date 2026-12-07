@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zine Maker 2 · v12</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zine Maker 2 · v13</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#111;--paper:#f1ecdc;--card:#fffdf4;--bg:#d9d2bf;--red:#c4161c;--tw:'UI Typewriter','Special Elite','Courier New',monospace;--hd:'UI Headline',Anton,Impact,sans-serif;--mk:'UI Marker','Permanent Marker',cursive}
@@ -87,6 +87,7 @@ main{flex:1;min-width:0;overflow:auto;padding:30px 36px}
 .card .cvb{position:absolute;left:0;right:0;top:42%;text-align:center;font:22px var(--mk);color:#0008;pointer-events:none;z-index:2}
 #szl{display:flex;align-items:center;gap:10px;flex:none}
 .sclose,.monly{display:none}
+.sidel{font-size:16px;margin:0 0 8px;background:var(--ink);color:#f4f1e6;display:inline-block;padding:2px 10px;transform:rotate(-.5deg)}
 .bmc{display:inline-block;margin-top:5px;background:#5F7FFF;color:#fff;text-decoration:none;font-size:13px;padding:3px 8px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);opacity:1}.bmc:hover{background:#4a6af0}
 .ver{font-size:14px;opacity:.75;text-align:right;line-height:1.2}
 .safe{position:absolute;border:1.5px dashed #c4161cb0;pointer-events:none;z-index:2}body:not(.showsafe) .safe{display:none}
@@ -151,9 +152,10 @@ select:disabled{opacity:.55}
 <div id="app">
 <aside>
 <div class="sclose"><b>Settings</b><button id="sclose">Done</button></div>
-<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2 · v12<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
+<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2 · v13<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
+<div id="fmtrow"><label>Zine format</label><select id="fmt"><option value="mini8">8-page mini-zine (1 side, 1 cut)</option><option value="card4">4-page folded card (1 side, no cuts)</option><option value="half4">4-page half-fold booklet (2 sides, no cuts)</option><option value="tri6">6-page tri-fold (2 sides, no cuts)</option></select></div>
 <div><label>Paper</label><select id="paper"><option value="shop">Print shop (flat pages)</option><option value="letter">US Letter</option><option value="legal">US Legal</option><option value="tabloid">Tabloid</option><option value="a4">A4</option><option value="a3">A3</option></select></div>
-<div><label>Page size</label><select id="size"></select><div class="row" id="cust" style="margin-top:10px" hidden><input type="number" id="cw" step="any" min="1" aria-label="Width in inches"><input type="number" id="ch" step="any" min="1" aria-label="Height in inches"></div><div class="note" id="sznote" style="margin-top:8px" hidden>Home printer zines print as one folded sheet, exactly like the Folded sheet view. For other page sizes, choose Print shop.</div></div>
+<div><label>Page size</label><select id="size"></select><div class="row" id="cust" style="margin-top:10px" hidden><input type="number" id="cw" step="any" min="1" aria-label="Width in inches"><input type="number" id="ch" step="any" min="1" aria-label="Height in inches"></div><div class="note" id="sznote" style="margin-top:8px" hidden>Home printer zines print on one sheet, exactly like the Folded sheet view. The page size comes from the zine format. For other page sizes, choose Print shop.</div></div>
 <div id="orient"><label>Orientation</label><div class="row"><button id="port" class="on">Portrait</button><button id="land">Landscape</button></div></div>
 <div class="row"><div><label>Photo fit</label><select id="fit"><option value="fill">Fill page</option><option value="fit">Whole photo</option></select></div><div style="flex:none;width:104px"><label>Color</label><input type="color" id="bg" value="#ffffff"></div></div>
 <div><label>Border</label><select id="border"><option value="0">None</option><option value="0.0625">Thin (1/16 in)</option><option value="0.125">Small (1/8 in)</option><option value="0.1875">Medium (3/16 in)</option><option value="0.25">Wide (1/4 in)</option><option value="0.375">Extra wide (3/8 in)</option></select></div>
@@ -165,7 +167,7 @@ select:disabled{opacity:.55}
 <div class="dl"><button id="setb" class="monly">⚙ Settings</button><button id="how" style="width:100%;margin-bottom:14px;height:50px">How to fold it</button><button class="hot" id="dl">Download PDF</button></div>
 </aside>
 <main>
-<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2 · v12<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
+<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2 · v13<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
 <div id="drop">Drop photos here <button id="pick">Choose files</button><input type="file" id="file" multiple accept="image/jpeg,image/png" hidden></div>
 <div class="bar"><button id="blank">+ Blank page</button><button id="newp">New project</button><button id="helpbtn">? Help</button><button id="aboutbtn">About</button><span class="sp"></span><label class="plain" id="szl" hidden>Preview size <input type="range" id="sz" min="280" max="1800" step="10" value="800" style="width:130px"><button id="szfit" style="padding:4px 10px;font-size:15px">Fit screen</button></label><button data-v="pages" class="on">Pages</button><button data-v="sheet" id="sheetTab">Folded sheet</button></div>
 <p id="info"></p><div id="grid"></div>
@@ -224,10 +226,19 @@ const SH={letter:[792,612],legal:[1008,612],tabloid:[1224,792],a4:[841.89,595.28
 const RT=[-2.2,1.6,-1,2.1,-1.6,1.2,-2,1.8];
 let LASTFI=0;
 let mode='zine',items=[],B=0,G=.125,from=null,view='pages',pending=null,ei=-1,pan=null,fn=1,ti=-1,S={w:4,h:6};
-const CF={zine:{paper:'letter',size:'paper',land:false,cw:4,ch:6}};
+const CF={zine:{paper:'letter',size:'paper',land:false,cw:4,ch:6,fmt:'mini8'}};
+/* one-sheet formats. Slots run left to right, top row first: [page index, printed upside down].
+   B is the back of the sheet, laid out for double-sided printing with "flip on short edge". */
+const FMT={
+ mini8:{n:8,cols:4,rows:2,land:1,cut:1,file:'mini-zine-8-page',name:'8-page mini-zine',A:[[6,1],[5,1],[4,1],[3,1],[7,0],[0,0],[1,0],[2,0]]},
+ card4:{n:4,cols:2,rows:2,land:0,file:'folded-card-4-page',name:'4-page folded card',A:[[2,1],[1,1],[3,0],[0,0]]},
+ half4:{n:4,cols:2,rows:1,land:1,file:'half-fold-4-page',name:'4-page half-fold booklet',A:[[3,0],[0,0]],B:[[1,0],[2,0]]},
+ tri6:{n:6,cols:3,rows:1,land:1,file:'tri-fold-6-page',name:'6-page tri-fold',A:[[2,0],[5,0],[0,0]],B:[[1,0],[3,0],[4,0]]}};
+const FM=()=>FMT[CF.zine.fmt]||FMT.mini8;
+function sheetDims(){const k=CF.zine,[a,b]=SH[k.paper=='shop'?'letter':k.paper],f=FM();return f.land?[Math.max(a,b),Math.min(a,b)]:[Math.min(a,b),Math.max(a,b)]}
 const K=()=>CF[mode];
 function calcS(){const k=K();let w,h;
- if(mode=='zine'&&k.size=='paper'&&k.paper!='shop'){const[a,b]=SH[k.paper];S={w:Math.max(a,b)/288,h:Math.min(a,b)/144};return}
+ if(mode=='zine'&&k.size=='paper'&&k.paper!='shop'){const f=FM(),[W,H]=sheetDims();S={w:W/72/f.cols,h:H/72/f.rows};return}
  if(k.size=='custom'){w=k.cw;h=k.ch}else{const p=(mode=='zine'?ZS:BS)[+k.size]||ZS[2];w=p[1];h=p[2]}
  if(k.land!=(w>h))[w,h]=[h,w];S={w,h}}
 function geo(it,aw,ah,gf){const W=it.spread?aw*2:aw,r=(it.rot||0)%180,sw=r?it.ih:it.iw,sh=r?it.iw:it.ih,f=it.fit||gf,s=(f=='fill'?Math.max:Math.min)(W/sw,ah/sh)*(it.z||1),ew=sw*s,eh=sh*s;
@@ -276,43 +287,47 @@ function card(it,i,pw,ph,ex='',st=''){
 /* what the download will contain */
 function outPlan(){const k=K(),n=pages().length,base=n,shop=k.paper=='shop',c=(v,m)=>Math.ceil(v/m)*m;let kind,total;
  if(shop){kind='single';total=c(base,4)}
- else if(mode=='zine'&&k.size=='paper'){kind='fold8';total=c(base,8)}
- else{kind='fold8';total=c(base,8)}
- return{kind,total,base,sheets:kind=='fold8'?total/8:kind=='booklet'?total/4:0}}
+ else{kind='sheet';total=c(base,FM().n)}
+ return{kind,total,base,sheets:kind=='sheet'?total/FM().n:0}}
 function render(){
  calcS();const k=K();
  if(view=='sheet'&&mode!='zine')view='pages';if(view=='spreads'&&mode=='zine')view='pages';
- $('szl').hidden=view!='sheet';if(view=='sheet'&&SZAUTO){const r=document.querySelector('main').getBoundingClientRect(),top=$('grid').getBoundingClientRect().top-r.top+(innerWidth<=900?100:30);$('sz').value=Math.round(Math.max(280,Math.min(r.width-(innerWidth<=900?28:76),(innerHeight-top)*11/8.5)))}$('grid').style.setProperty('--sw',$('sz').value+'px');
+ $('szl').hidden=view!='sheet';if(view=='sheet'&&SZAUTO){const r=document.querySelector('main').getBoundingClientRect(),top=$('grid').getBoundingClientRect().top-r.top+(innerWidth<=900?100:30);$('sz').value=Math.round(Math.max(280,Math.min(r.width-(innerWidth<=900?28:76),(innerHeight-top)*sheetDims()[0]/sheetDims()[1])))}$('grid').style.setProperty('--sw',$('sz').value+'px');
  document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v==view));
- const n=pages().length,total=view=='sheet'?Math.ceil(n/8)*8:Math.max(n,outPlan().total),all=layoutPages(total);all.forEach((o,i)=>o.fi=i);LASTFI=all.length-(n?1:0)-0;
- const bad=all.filter(o=>o.half===0&&o.fi%2==0).length,gd=$('grid');let h='';gd.className=view;
+ const n=pages().length,total=view=='sheet'?Math.ceil(n/FM().n)*FM().n:Math.max(n,outPlan().total),all=layoutPages(total);all.forEach((o,i)=>o.fi=i);LASTFI=all.length-(n?1:0)-0;
+ const bad=all.filter(o=>o.half===0&&o.fi%2==0).length,gd=$('grid');let h='';gd.className=view=='sheet'?'sheetview':view;
  if(view=='pages')h=all.filter(o=>!o.pad).map((it,i)=>card(it,i,S.w,S.h,'',`--r:${RT[i%8]}deg`)).join('');
  else if(view=='spreads'){const q=[null,...all];if(q.length%2)q.push(null);
   for(let a=0;a<q.length;a+=2)h+=`<div class="spr" style="--r:${RT[(a>>1)%8]}deg">`+[0,1].map(j=>q[a+j]?card(q[a+j],a+j-1,S.w,S.h):'<div class="ph"></div>').join('')+'</div>'}
- else{const[sw,sy]=SH[k.paper=='shop'?'letter':k.paper];
-  for(let a=0;a<all.length;a+=8)h+='<div class="sheet">'+[6,5,4,3,7,0,1,2].map((j,m)=>card(all[a+j],a+j,sw/288,sy/144,m<4?'flip':'')).join('')+MARKS+'</div>'}
+ else{const f=FM(),[SW,SY]=sheetDims(),pw=SW/72/f.cols,ph=SY/72/f.rows,side=(sl,a,mk)=>`<div class="sheet" style="grid-template-columns:repeat(${f.cols},1fr)">`+sl.map(([j,fl])=>card(all[a+j],a+j,pw,ph,fl?'flip':'')).join('')+(mk?marksSvg(f):'')+'</div>';
+  for(let a=0;a<all.length;a+=f.n){const sn=all.length>f.n?`Sheet ${a/f.n+1}, `:'';
+   h+=f.B?`<div class="sidel">${sn}side 1 (the PDF's first page)</div>`+side(f.A,a,1)+`<div class="sidel">${sn}side 2, printed on the back (flip on short edge)</div>`+side(f.B,a,0):side(f.A,a,1)}}
  gd.innerHTML=h;
  const op=outPlan(),pad=total-n;let t='No photos yet. Drag your photos in.';
  if(items.some(x=>!x.blank)){t=`${n} page${n==1?'':'s'}${pad>0?` + ${pad} blank (added before the back cover)`:''} = ${total}`;
-  if(op.sheets)t+=` · ${op.sheets} sheet${op.sheets>1?'s':''}`;
+  if(op.sheets)t+=` · ${op.sheets} sheet${op.sheets>1?'s':''}${FM().B?', printed on both sides':''}`;
   if(view!='sheet'&&op.total>total)t+=` · ${op.total-total} more blank to finish the fold`;
   if(bad)t+=` · ${bad} two-page spread(s) are not on facing pages: move them so they start on an even page number.`}
  $('info').textContent=t;
 }
-const MARKS='<svg class="marks" viewBox="0 0 400 200" preserveAspectRatio="none"><g stroke="#777" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-dasharray="5 4"><line x1="100" y1="0" x2="100" y2="200" vector-effect="non-scaling-stroke"/><line x1="200" y1="0" x2="200" y2="200" vector-effect="non-scaling-stroke"/><line x1="300" y1="0" x2="300" y2="200" vector-effect="non-scaling-stroke"/><line x1="0" y1="100" x2="100" y2="100" vector-effect="non-scaling-stroke"/><line x1="300" y1="100" x2="400" y2="100" vector-effect="non-scaling-stroke"/></g><line x1="100" y1="100" x2="300" y2="100" stroke="#777" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+function marksSvg(f){const W=f.cols*100,H=f.rows*100,ln=(a,b,c,d,dash)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#777" stroke-width="${dash?1.2:2}" ${dash?'stroke-dasharray="5 4"':''} vector-effect="non-scaling-stroke"/>`;let o='';
+ for(let c=1;c<f.cols;c++)o+=ln(c*100,0,c*100,H,1);
+ for(let r=1;r<f.rows;r++){if(f.cut)o+=ln(0,r*100,100,r*100,1)+ln(100,r*100,W-100,r*100,0)+ln(W-100,r*100,W,r*100,1);else o+=ln(0,r*100,W,r*100,1)}
+ return`<svg class="marks" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${o}</svg>`}
 /* sidebar */
 function fillSizes(){const L=mode=='zine'?ZS:BS;$('size').innerHTML=(mode=='zine'?'<option value="paper" id="optfit"></option>':'')+L.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')+'<option value="custom">Custom</option>'}
 function loadCtl(){const k=K();fillSizes();
  if(mode=='zine'&&k.paper=='shop'&&k.size=='paper')k.size='2';
  const home1=mode=='zine'&&k.paper!='shop';if(home1)k.size='paper';$('size').disabled=home1;$('sznote').hidden=!home1;
  $('paper').value=k.paper;
- const of=$('optfit');if(of){const[a,b]=SH[k.paper=='shop'?'letter':k.paper];of.textContent=`Fit paper: ${+(Math.max(a,b)/288).toFixed(2)} × ${+(Math.min(a,b)/144).toFixed(2)} in`;of.hidden=of.disabled=k.paper=='shop'}
+ const of=$('optfit');if(of){const f=FM(),[W,H]=sheetDims();of.textContent=`Fit paper: ${+(W/72/f.cols).toFixed(2)} × ${+(H/72/f.rows).toFixed(2)} in`;of.hidden=of.disabled=k.paper=='shop'}$('fmtrow').hidden=k.paper=='shop';$('fmt').value=k.fmt||'mini8';
  $('size').value=k.size;$('cust').hidden=k.size!='custom';$('cw').value=+k.cw.toFixed(3);$('ch').value=+k.ch.toFixed(3);
  $('port').classList.toggle('on',!k.land);$('land').classList.toggle('on',!!k.land);
  $('orient').classList.toggle('dim',mode=='zine'&&k.size=='paper');
  $('bleedrow').hidden=k.paper!='shop';
  $('sheetTab').hidden=mode!='zine'}
-let SZAUTO=true;$('sz').oninput=()=>{SZAUTO=false;render()};$('szfit').onclick=e=>{e.preventDefault();SZAUTO=true;render()};
+let SZAUTO=true;$('fmt').onchange=e=>{CF.zine.fmt=e.target.value;SZAUTO=true;loadCtl();render()};
+$('sz').oninput=()=>{SZAUTO=false;render()};$('szfit').onclick=e=>{e.preventDefault();SZAUTO=true;render()};
 addEventListener('resize',()=>{if(view=='sheet'&&SZAUTO)render()});
 function setMode(m){mode=m;document.body.dataset.mode=m;$('home').hidden=true;$('app').hidden=false;loadCtl();render();scrollTo(0,0)}
 $('goZine').onclick=()=>setMode('zine');
@@ -432,10 +447,13 @@ async function pdf(kind,pg,o){
     }catch(x){alert('Could not draw some text ('+x.message+'). The built-in fonts cannot show every character; add a font file for those.')}}}
   page.pushOperators(L.popGraphicsState());
  }
- if(kind=='fold8'){const[sw,sy]=o.sheet,w=sw/4,h=sy/2;
-  for(let k=0;k<pg.length;k+=8){const p=doc.addPage([sw,sy]);
-   for(let i=0;i<4;i++){await put(p,pg[k+[7,0,1,2][i]],i*w,0,w,h,0);await put(p,pg[k+[6,5,4,3][i]],i*w,h,w,h,1)}
-   if(o.marks){const gr=L.rgb(.62,.62,.62),ln=(x1,y1,x2,y2,da)=>p.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:.6,color:gr,dashArray:da});
+ if(kind=='sheet'){const f=FM(),[sw,sy]=o.sheet,w=sw/f.cols,h=sy/f.rows;
+  for(let k=0;k<pg.length;k+=f.n)for(const sd of f.B?[f.A,f.B]:[f.A]){const p=doc.addPage([sw,sy]);
+   for(let i=0;i<sd.length;i++){const[j,fl]=sd[i];await put(p,pg[k+j],(i%f.cols)*w,sy-(Math.floor(i/f.cols)+1)*h,w,h,fl)}
+   if(o.marks&&sd===f.A&&!f.cut){const gr=L.rgb(.62,.62,.62),fo=await doc.embedFont(L.StandardFonts.Helvetica);
+    for(let c=1;c<f.cols;c++){p.drawLine({start:{x:c*w,y:0},end:{x:c*w,y:sy},thickness:.6,color:gr,dashArray:[4,3]});p.drawText('fold',{x:c*w+2,y:4,size:5.5,font:fo,color:gr})}
+    for(let r=1;r<f.rows;r++){p.drawLine({start:{x:0,y:r*h},end:{x:sw,y:r*h},thickness:.6,color:gr,dashArray:[4,3]});p.drawText('fold',{x:4,y:r*h+2,size:5.5,font:fo,color:gr})}}
+   if(o.marks&&sd===f.A&&f.cut){const gr=L.rgb(.62,.62,.62),ln=(x1,y1,x2,y2,da)=>p.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:.6,color:gr,dashArray:da});
     for(let i=1;i<4;i++)ln(i*w,0,i*w,sy,[4,3]);ln(0,h,w,h,[4,3]);ln(3*w,h,sw,h,[4,3]);ln(w,h,3*w,h,undefined);
     const fo=await doc.embedFont(L.StandardFonts.Helvetica),t1='cut only this solid line',t2='fold on the dashed lines';
     p.drawText(t1,{x:2*w-fo.widthOfTextAtSize(t1,5.5)/2,y:h+2.5,size:5.5,font:fo,color:gr});p.drawText(t2,{x:2*w-fo.widthOfTextAtSize(t2,5.5)/2,y:h-7.5,size:5.5,font:fo,color:gr})}}
@@ -447,17 +465,17 @@ async function download(btn){
  if(!items.some(x=>!x.blank))return alert('Add some photos first.');
  calcS();const k=K(),op=outPlan(),shop=k.paper=='shop',glue=false;
  const sp=0;
- if(op.kind=='fold8'&&op.sheets>1&&!confirm(`One folded sheet holds 8 pages. You have ${op.base} pages, so the PDF will have ${op.sheets} pages, one per sheet.\n\nPress OK to make it anyway, or Cancel to go back and remove pages.`))return;
- const nm=mode,names=glue?[nm+'-inside-pages.pdf',nm+'-cover-spread.pdf']:[`${nm}-${op.kind=='fold8'?'one-sheet-fold':op.kind=='booklet'?'folded-sheets':'pages'}.pdf`];
+ if(op.kind=='sheet'&&op.sheets>1&&!confirm(`One sheet of this format holds ${FM().n} pages. You have ${op.base} pages, so the PDF will have ${op.sheets*(FM().B?2:1)} pages, ${FM().B?'two':'one'} per sheet.\n\nPress OK to make it anyway, or Cancel to go back and remove pages.`))return;
+ const nm=mode,names=glue?[nm+'-inside-pages.pdf',nm+'-cover-spread.pdf']:[`${nm}-${op.kind=='sheet'?FM().file:op.kind=='booklet'?'folded-sheets':'pages'}.pdf`];
  const t=btn.textContent;btn.textContent='Working…';
  try{
-  const o={bl:shop?+$('bleed').value:0,sheet:shop?null:SH[k.paper],sp,marks:$('marks').checked},pg=layoutPages(op.total),files=[];
+  const o={bl:shop?+$('bleed').value:0,sheet:shop?null:sheetDims(),sp,marks:$('marks').checked},pg=layoutPages(op.total),files=[];
   if(glue){files.push([names[0],await pdf('single',pg.slice(1,-1),o)]);files.push([names[1],await pdf('cover',pg,o)])}
   else files.push([names[0],await pdf(op.kind,pg,o)]);
   let msg;
   for(const[f,b]of files){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f;a.click();await new Promise(r=>setTimeout(r,400))}
   msg=`${files.map(x=>'"'+x[0]+'"').join(' and ')} ${files.length>1?'are':'is'} in your Downloads folder.`;
-  if(op.kind=='fold8')msg+=' Print it on one sheet at "Actual size" (100%).';
+  if(op.kind=='sheet')msg+=FM().B?' Print both pages on one sheet, double-sided, with "Flip on short edge", at "Actual size" (100%). Press How to fold it for help.':' Print it on one sheet at "Actual size" (100%).';
   btn.textContent=t;$('dmsg').textContent=msg;$('done').hidden=false;return;
  }catch(err){alert('Could not make the PDF: '+err.message)}
  btn.textContent=t;
@@ -466,9 +484,32 @@ function newProject(){items.forEach(it=>it.url&&URL.revokeObjectURL(it.url));ite
  clearInk();['done','ed','help'].forEach(i=>$(i).hidden=true);render();scrollTo(0,0)}
 $('newp').onclick=()=>{if(items.length&&!confirm('Start a new project? The photos and pages here will be cleared.'))return;newProject()};
 $('dnew').onclick=newProject;$('dkeep').onclick=()=>$('done').hidden=true;
+/* a small picture of the printed sheet with page numbers, fold lines and the cut */
+function diagram(f){const one=(sl,cap)=>{const W=f.cols*60,H=f.rows*(f.land?78:60*(11/8.5)/f.rows*f.rows/f.rows),ch=f.land?(f.cols*60)*8.5/11/f.rows:(f.cols*60)*11/8.5/f.rows,HH=ch*f.rows;let o=`<rect x="1" y="1" width="${W-2}" height="${HH-2}" fill="#fff" stroke="#111" stroke-width="2"/>`;
+  sl.forEach(([j,fl],i)=>{const x=(i%f.cols)*60+30,y=Math.floor(i/f.cols)*ch+ch/2,t=j==0?'1 front':j==f.n-1?f.n+' back':String(j+1);o+=`<text x="${x}" y="${y+5}" font-size="${j==0||j==f.n-1?11:15}" font-weight="700" text-anchor="middle" fill="${j==0?'#c4161c':'#111'}" ${fl?`transform="rotate(180 ${x} ${y})"`:''}>${t}</text>`});
+  for(let c=1;c<f.cols;c++)o+=`<line x1="${c*60}" y1="0" x2="${c*60}" y2="${HH}" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  for(let r=1;r<f.rows;r++)o+=f.cut?`<line x1="0" y1="${r*ch}" x2="60" y2="${r*ch}" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="60" y1="${r*ch}" x2="${W-60}" y2="${r*ch}" stroke="#c4161c" stroke-width="3"/><line x1="${W-60}" y1="${r*ch}" x2="${W}" y2="${r*ch}" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5 4"/>`:`<line x1="0" y1="${r*ch}" x2="${W}" y2="${r*ch}" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  return`<figure style="margin:0;display:inline-block;text-align:center"><svg viewBox="0 0 ${W} ${HH}" width="${W*1.3}" style="max-width:100%;height:auto">${o}</svg><figcaption style="font-size:14px">${cap}</figcaption></figure>`};
+ return`<h3>Your printed sheet</h3><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">${one(f.A,f.B?'Side 1':'Printed side')}${f.B?one(f.B,'Side 2 (back)'):''}</div><p style="font-size:15px">Blue dashes are folds${f.cut?', the red line is the cut':''}. Upside-down numbers are meant to be upside down.</p>`}
+function guide2(op,pn,li,sec){const f=FM(),fid=CF.zine.fmt,tt=$('htitle'),L=$('hsteps');tt.textContent='How to fold your '+f.name;
+ const duplex=`<p>Print both pages of the PDF on one sheet of ${pn} paper: <b>double-sided</b>, <b>"Flip on short edge"</b>, at <b>"Actual size"</b> (100%).</p><p><span class="tip">No double-sided printing? Print page 1. Put the sheet back in the paper tray so page 2 lands on the blank side, then print page 2. Every printer feeds paper differently, so try it on scrap paper first: draw an arrow at the top of the blank side to see which way it goes back in.</span></p>`;
+ let h='';
+ if(fid=='card4')h=`<p>Print the PDF on one side of ${pn} paper at <b>"Actual size"</b> (100%). The sheet is tall (portrait). Two pages print upside down on purpose.</p>`+sec('Fold it',1,[
+   li('Hold the sheet with the printed side facing you and the front cover at the bottom right.'),
+   li('Fold the top half <b>back</b>, behind the bottom half, so the printing stays on the outside. Line up the edges and crease sharply.'),
+   li('Fold the left half <b>back</b>, behind the right half, so the front cover faces you. Crease sharply.','Check: The front cover is on the front, pages 2 and 3 are inside, and the back cover is on the back.')]);
+ else if(fid=='half4')h=duplex+sec('Fold it',1,[
+   li('Lay the sheet with the front cover (page 1) facing up. It is on the right half.'),
+   li('Fold the left half <b>back</b>, behind the right half, so the front cover stays on the outside. Line up the edges and crease sharply.','Check: Open the cover. Pages 2 and 3 are inside, and the back cover is on the back.')]);
+ else if(fid=='tri6')h=duplex+sec('Fold it',1,[
+   li('Lay the sheet with the side showing pages 2, 4 and 5 facing up. This is the inside.'),
+   li('Fold the right panel (page 5) in over the middle panel (page 4). Crease sharply.','Tip: Fold it just a hair short of the line, so it tucks in neatly under the last panel.'),
+   li('Fold the left panel (page 2) over the top. Crease sharply.','Check: The front cover (page 1) is on the outside and the back cover (page 6) is underneath. Open the cover to find pages 2 and 3, then unfold the flap to see pages 2, 4 and 5 across the inside.')]);
+ L.innerHTML=h+(op.sheets>1?`<p><b>More than one sheet?</b> Your zine needs ${op.sheets} sheets. Print and fold each sheet the same way. Each one makes its own ${f.name}.</p>`:'')+diagram(f)}
 function guide(){const k=K(),op=outPlan(),pn=({letter:'US Letter',legal:'US Legal',tabloid:'Tabloid',a4:'A4',a3:'A3'})[k.paper]||'',tt=$('htitle'),L=$('hsteps');
  const li=(t,tip,w)=>`<li>${t}${tip?`<span class="tip${w?' warn':''}">${tip}</span>`:''}</li>`,sec=(h,n,a)=>`<h3>${h}</h3><ol start="${n}">${a.join('')}</ol>`;
- if(op.kind=='fold8'){tt.textContent='How to fold your zine';
+ if(op.kind=='sheet'&&CF.zine.fmt!='mini8'){guide2(op,pn,li,sec);}
+ else if(op.kind=='sheet'){tt.textContent='How to fold your zine';
   L.innerHTML=`<p>Print the PDF on one side of ${pn} paper at "Actual size" (100%), not "Fit to page". Place your single printed sheet face-up on a flat table in landscape orientation (wide side left-to-right).</p>`
   +sec('Step 1: Make the creases',1,[
    li('<b>Fold lengthwise:</b> Fold the paper in half the long way ("hot dog" style) with the print on the outside. Crease sharply, then unfold.'),
@@ -482,7 +523,7 @@ function guide(){const k=K(),op=outPlan(),pn=({letter:'US Letter',legal:'US Lega
    li('Hold both ends of the folded strip and gently push your hands toward each other. The center slit will pop open into a diamond/plus shape.'),
    li('Keep pushing until all four panels meet in the center, then fold the pages together so the Front Cover is on top and the Back Cover is on the back.'),
    li('Run your fingernail or a flat edge firmly along the spine so your zine lies flat.')])
-  +(op.sheets>1?`<p><b>More than one sheet?</b> Your PDF has ${op.sheets} pages. Fold each sheet the same way. Each one makes its own 8-page mini-zine.</p>`:'')}
+  +(op.sheets>1?`<p><b>More than one sheet?</b> Your PDF has ${op.sheets} pages. Fold each sheet the same way. Each one makes its own 8-page mini-zine.</p>`:'')+diagram(FMT.mini8)}
  else{tt.textContent='Print your zine';L.innerHTML='<ol>'+['This PDF has one page per sheet, in order: front cover first, back cover last.','Send it to a print shop, or print it yourself at "Actual size".','To fold it yourself on one sheet instead, choose a paper size and "Fit paper" as the page size.'].map(x=>li(esc(x))).join('')+'</ol>'}
  $('help').hidden=false}
 /* ink saver / photocopy looks: photos are redrawn in black and white for the screen and the PDF */
@@ -525,19 +566,20 @@ $('setb').onclick=()=>document.body.classList.toggle('sopen');$('sclose').onclic
 /* help popup (uses the same box as the folding guide) */
 function helpBox(){const sec=(h,a)=>`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  $('htitle').textContent='Help';/*v*/
- $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 12. It turns your photos into an 8-page mini-zine that prints on one sheet of paper and folds into a little book.</p>`
+ $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 13. It turns your photos into a zine that prints on one sheet of paper and folds into a little book.</p>`
  +sec('Getting started',[
   '<b>Add photos:</b> drag them onto "Drop photos here", or press <b>Choose files</b>. JPEG and PNG photos work. They go in order of their file names.',
   '<b>Change the order:</b> drag a page and drop it on another page. On a phone or tablet, tap the <b>◀ ▶</b> arrows on a page to move it.',
   '<b>On a phone:</b> tap <b>⚙ Settings</b> at the bottom to open the settings. They open over the lower part of the screen, so your pages stay in view while you change things. Tap <b>Done</b> to close them.',
   '<b>Remove a page:</b> press the <b>×</b> in its corner.',
-  '<b>Add an empty page:</b> press <b>+ Blank page</b>. If you have fewer than 8 pages, blank pages are added before the back cover for you.',
+  '<b>Add an empty page:</b> press <b>+ Blank page</b>. If you have fewer pages than your zine format holds, blank pages are added before the back cover for you.',
   'Page 1 is the <b>front cover</b> and the last page is the <b>back cover</b>.',
   '<b>Pages</b> shows your pages in reading order. <b>Folded sheet</b> shows how they sit on the printed sheet, with the top row upside down. That is correct, because it flips when you fold. Use <b>Preview size</b> to make that view bigger or smaller.',
   '<b>New project</b> clears everything so you can start a fresh zine.'])
  +sec('The settings on the left',[
   '<b>Paper:</b> the paper in your printer, such as US Letter or A4. Your whole zine prints on one sheet of it. Choose <b>Print shop</b> only if a shop will print your pages one by one.',
-  '<b>Page size:</b> set for you so 8 pages fill the sheet. Other sizes are only for Print shop.',
+  '<b>Zine format:</b> how your sheet is folded. <b>8-page mini-zine</b> prints on one side and needs one small cut. <b>4-page folded card</b> prints on one side and just folds twice. <b>4-page half-fold booklet</b> and <b>6-page tri-fold</b> print on both sides of the sheet and need no cuts. The Folded sheet view and How to fold it change to match.',
+  '<b>Page size:</b> set for you by the zine format, so the pages fill the sheet. Other sizes are only for Print shop.',
   '<b>Photo fit:</b> <b>Fill page</b> fills the whole page and may trim the edges of a photo. <b>Whole photo</b> shows all of the photo, with space around it. Changing it sets the zoom back to 100% so you see the change.',
   '<b>Color:</b> the page color. It shows behind photos, in borders and behind captions.',
   '<b>Border:</b> a frame of page color around every page, from None to Extra wide (3/8 inch).'])
@@ -554,7 +596,7 @@ function helpBox(){const sec=(h,a)=>`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`
   '<b>Printer safe zone:</b> the dashed red line inside each page is 1/4 inch in from the edge. Most home printers cannot print right up to the edge of the paper, and the folds sit at the other edges, so keep faces and words inside the line. It only shows on screen.',
   '<b>Ink saver / photocopy look:</b> turns your photos black and white to save color ink. <b>Black and white</b> keeps the grays. <b>Solid black and white</b> looks like a photocopy. <b>Dithered grain</b> and <b>Halftone dots</b> give the classic zine print look. It changes the screen and the PDF.',
   '<b>Paper color preview:</b> shows how your zine will look printed on yellow, pink, blue, green or cream paper. It only changes the screen. Keep the page <b>Color</b> white when you print on colored paper, so the paper shows through and you save ink.',
-  '<b>Print light fold and cut lines:</b> adds thin gray dashed lines where to fold and a solid line where to cut, with tiny notes, so anyone can fold it. The 8 pages fill the whole sheet, so the lines print on the pages themselves. You can see them in the Folded sheet view.'])
+  '<b>Print light fold and cut lines:</b> adds thin gray dashed lines where to fold and a solid line where to cut, with tiny notes, so anyone can fold it. The pages fill the whole sheet, so the lines print on the pages themselves. You can see them in the Folded sheet view.'])
  +sec('Two or four photos on a page',[
   'In <b>Photos on this page</b>, choose <b>Two, stacked</b>, <b>Two, side by side</b> or <b>Four, in a grid</b>. The next photos in your zine move onto this page.',
   '<b>Space between photos</b> shows up once you pick two or four. It sets the gap between them, from None to Wide.',
@@ -568,7 +610,8 @@ function helpBox(){const sec=(h,a)=>`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`
   '<b>A page shows a "ppi" tag:</b> the photo has less detail than ideal for its size. A plain tag (under 300 ppi) is usually fine. A red tag (under 200 ppi) will likely look blurry. Use a bigger photo, zoom out, or make the photo smaller on the page.',
   '<b>The print comes out smaller or shifted, or the folds do not line up:</b> your printer scaled it. Print again at "Actual size" (100%) and turn off "Fit to page".',
   '<b>The edges are cut off:</b> most home printers cannot print right to the edge. Add a <b>Thin</b> or <b>Small</b> border to keep photos away from the edges.',
-  '<b>More than 8 pages:</b> one sheet holds 8 pages. With more, the PDF has one page per sheet, and each sheet folds into its own mini-zine. Remove pages to keep it to one sheet.',
+  '<b>Too many pages:</b> one sheet holds 4, 6 or 8 pages, depending on the zine format. With more, you get more sheets, and each one folds into its own little zine. Remove pages, or pick a format that holds more.',
+  '<b>Two-sided formats print the back upside down:</b> print again and switch between "Flip on short edge" and "Flip on long edge" in your print settings.',
   '<b>A photo will not load:</b> only JPEG and PNG work. Save other photos as JPEG first.',
   '<b>Some text is missing in the PDF:</b> the built-in fonts cannot show every character. Add a font file that has those characters.'])
  +(FEEDBACK_EMAIL?`<p>Found a problem or have an idea for Zine Maker? ${fbLink('✉ Send feedback')}.</p>`:'')+`<p>Press <b>About</b> to see the welcome note again.</p><p>Your work is not saved. Download the PDF before you close this page.</p><p>Zine Maker 2 is made by PawPaw and is free to use. If it helped you, <a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">buy me a coffee ☕</a>.</p>`;
@@ -586,7 +629,7 @@ function aboutBox(){$('htitle').textContent='Welcome to Zine Maker';
 <p>No accounts or ads, and your photos never leave your device. It works on computers, phones and tablets.</p>
 <p>It's a non-commercial project, made for the love of DIY publishing. If it helped you make something, a coffee keeps the updates coming.</p>
 <p>${BMCL}</p>${FEEDBACK_EMAIL?`<p>Found a problem or have an idea? ${fbLink('✉ Send feedback')}.</p>`:''}
-<p style="font-size:16px;opacity:.8">New here? Press <b>? Help</b> any time for a guide. Zine Maker 2, version 12.</p>`;
+<p style="font-size:16px;opacity:.8">New here? Press <b>? Help</b> any time for a guide. Zine Maker 2, version 13.</p>`;
  $('hdone').textContent='Start making';$('help').hidden=false;$('help').querySelector('.box').scrollTop=0}
 $('hdone').onclick=()=>{$('help').hidden=true;$('hdone').textContent='Got it';try{localStorage.setItem('zm_welcomed','1')}catch(x){}};
 $('aboutbtn').onclick=aboutBox;
