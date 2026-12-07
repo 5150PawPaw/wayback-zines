@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zine Maker 2 · v16</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zine Maker 2 · v17</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#111;--paper:#f1ecdc;--card:#fffdf4;--bg:#d9d2bf;--red:#c4161c;--tw:'UI Typewriter','Special Elite','Courier New',monospace;--hd:'UI Headline',Anton,Impact,sans-serif;--mk:'UI Marker','Permanent Marker',cursive}
@@ -100,6 +100,7 @@ body.tint .pg::after{content:'';position:absolute;inset:0;background:var(--pc);m
 .card,.card img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .card.lift{opacity:.35}
 .card.tgt{outline:4px dashed #c0392b;outline-offset:4px}
+#dlinks{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}#dlinks a{display:block;text-align:center;padding:14px;font-size:20px;background:#c0392b;color:#fff;border:2px solid var(--ink);text-decoration:none;word-break:break-all}
 #ghost{position:fixed;z-index:90;pointer-events:none;opacity:.9;box-shadow:8px 10px 0 #0006;transform:rotate(-3deg) scale(1.05)}
 #ghost .mv,#ghost i{display:none!important}
 @media (max-width:900px){
@@ -157,11 +158,12 @@ select:disabled{opacity:.55}
 <div id="app">
 <aside>
 <div class="sclose"><b>Settings</b><button id="sclose">Done</button></div>
-<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2 · v16<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
+<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2 · v17<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
 <div id="fmtrow"><label>Zine format</label><select id="fmt"><option value="mini8">8-page mini-zine (1 side, 1 cut)</option><option value="card4">4-page folded card (1 side, no cuts)</option><option value="half4">4-page half-fold booklet (2 sides, no cuts)</option><option value="tri6">6-page tri-fold (2 sides, no cuts)</option></select></div>
 <div><label>Paper</label><select id="paper"><option value="shop">Print shop (flat pages)</option><option value="letter">US Letter</option><option value="legal">US Legal</option><option value="tabloid">Tabloid</option><option value="a4">A4</option><option value="a3">A3</option></select></div>
-<div><label>Page size</label><select id="size"></select><div class="row" id="cust" style="margin-top:10px" hidden><input type="number" id="cw" step="any" min="1" aria-label="Width in inches"><input type="number" id="ch" step="any" min="1" aria-label="Height in inches"></div><div class="note" id="sznote" style="margin-top:8px" hidden>Home printer zines print on one sheet, exactly like the Folded sheet view. The page size comes from the zine format. For other page sizes, choose Print shop.</div></div>
+<div><label>Page size</label><select id="size"></select><div class="row" id="cust" style="margin-top:10px" hidden><input type="number" id="cw" step="any" min="1" aria-label="Width in inches"><input type="number" id="ch" step="any" min="1" aria-label="Height in inches"></div></div>
 <div id="orient"><label>Orientation</label><div class="row"><button id="port" class="on">Portrait</button><button id="land">Landscape</button></div></div>
+<div class="note" id="sznote" style="margin-top:8px" hidden><b>Why are Page size and Orientation greyed out?</b> On home paper, your whole zine prints on one sheet, and the zine format decides how that sheet is cut into pages. So the page size and direction are set for you, exactly as in the Folded sheet view. To pick your own page size, set Paper to Print shop.</div>
 <div class="row"><div><label>Photo fit</label><select id="fit"><option value="fill">Fill page</option><option value="fit">Whole photo</option></select></div><div style="flex:none;width:104px"><label>Color</label><input type="color" id="bg" value="#ffffff"></div></div>
 <div><label>Border</label><select id="border"><option value="0">None</option><option value="0.0625">Thin (1/16 in)</option><option value="0.125">Small (1/8 in)</option><option value="0.1875">Medium (3/16 in)</option><option value="0.25">Wide (1/4 in)</option><option value="0.375">Extra wide (3/8 in)</option></select></div>
 <div><label>Ink saver / photocopy look</label><select id="ink"><option value="">Full color</option><option value="bw">Black and white</option><option value="thr">Photocopy: solid black and white</option><option value="dith">Photocopy: dithered grain</option><option value="half">Photocopy: halftone dots</option></select></div>
@@ -172,14 +174,14 @@ select:disabled{opacity:.55}
 <div class="dl"><button id="setb" class="monly">⚙ Settings</button><button id="how" style="width:100%;margin-bottom:14px;height:50px">How to fold it</button><button class="hot" id="dl">Download PDF</button></div>
 </aside>
 <main>
-<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2 · v16<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
+<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2 · v17<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
 <div id="drop">Drop photos here <button id="pick">Choose files</button><input type="file" id="file" multiple accept="image/*" hidden></div>
 <div class="bar"><button id="blank">+ Blank page</button><button id="newp">New project</button><button id="helpbtn">? Help</button><button id="aboutbtn">About</button><span class="sp"></span><label class="plain" id="szl" hidden>Preview size <input type="range" id="sz" min="280" max="1800" step="10" value="800" style="width:130px"><button id="szfit" style="padding:4px 10px;font-size:15px">Fit screen</button></label><button data-v="pages" class="on">Pages</button><button data-v="sheet" id="sheetTab">Folded sheet</button></div>
 <p id="info"></p><div id="grid"></div>
 </main>
 </div>
 
-<div id="done" hidden><div class="box"><h2>PDF saved</h2><p id="dmsg"></p><p style="font-size:16px">Made by PawPaw and free to use. If it helped, you can <a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">buy me a coffee ☕</a>.</p><button class="hot" id="dnew" style="height:56px;font-size:24px">Start new project</button><button id="dkeep" style="height:50px">Keep working on this one</button></div></div>
+<div id="done" hidden><div class="box"><h2 id="dtitle">PDF saved</h2><p id="dmsg"></p><div id="dlinks" hidden></div><p style="font-size:16px">Made by PawPaw and free to use. If it helped, you can <a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">buy me a coffee ☕</a>.</p><button class="hot" id="dnew" style="height:56px;font-size:24px">Start new project</button><button id="dkeep" style="height:50px">Keep working on this one</button></div></div>
 <div id="help" hidden><div class="box"><h2 id="htitle"></h2><div id="hsteps"></div><button class="hot" id="hdone" style="height:56px;font-size:24px">Got it</button></div></div>
 <div id="ed" hidden><div class="box"><div id="edv"></div><div class="ctl">
 <div id="pc"><div class="row"><button id="rl">⟲ Rotate</button><button id="rr">Rotate ⟳</button></div>
@@ -346,6 +348,8 @@ $('gap').onchange=()=>{G=+$('gap').value||0;edv()};
 ['bg','bleed'].forEach(i=>$(i).onchange=render);
 $('fit').onchange=()=>{items.forEach(it=>{if(!it.fit){it.z=1;it.px=it.py=.5}});render()};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+/* Firefox on Android can close the page when a download starts by itself, so there the user taps a Save button instead */
+const FFA=/Android/i.test(navigator.userAgent)&&/Firefox|FxiOS/i.test(navigator.userAgent);let DLURLS=[];
 /* page grid: drag to reorder, click to edit */
 /* touch screens: press and hold a page, then drag it onto another page */
 var TOUCHY=matchMedia('(pointer:coarse)').matches||matchMedia('(hover:none)').matches;
@@ -505,8 +509,12 @@ async function download(btn){
   if(glue){files.push([names[0],await pdf('single',pg.slice(1,-1),o)]);files.push([names[1],await pdf('cover',pg,o)])}
   else files.push([names[0],await pdf(op.kind,pg,o)]);
   let msg;
-  for(const[f,b]of files){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f;a.click();await new Promise(r=>setTimeout(r,400))}
-  msg=`${files.map(x=>'"'+x[0]+'"').join(' and ')} ${files.length>1?'are':'is'} in your Downloads folder.`;
+  const dl=$('dlinks');dl.innerHTML='';DLURLS.forEach(u=>URL.revokeObjectURL(u));DLURLS=[];
+  for(const[f,b]of files){const u=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));DLURLS.push(u);
+   if(FFA){const a=document.createElement('a');a.href=u;a.download=f;a.className='btn hot';a.textContent='⬇ Save '+f;dl.appendChild(a)}
+   else{const a=document.createElement('a');a.href=u;a.download=f;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);await new Promise(r=>setTimeout(r,400))}}
+  dl.hidden=!FFA;$('dtitle').textContent=FFA?'PDF ready':'PDF saved';
+  msg=FFA?`Tap the button below to save ${files.map(x=>'"'+x[0]+'"').join(' and ')} to your Downloads folder.`:`${files.map(x=>'"'+x[0]+'"').join(' and ')} ${files.length>1?'are':'is'} in your Downloads folder.`;
   if(op.kind=='sheet')msg+=FM().B?' Print both pages on one sheet, double-sided, with "Flip on short edge", at "Actual size" (100%). Press How to fold it for help.':' Print it on one sheet at "Actual size" (100%).';
   btn.textContent=t;$('dmsg').textContent=msg;$('done').hidden=false;return;
  }catch(err){alert('Could not make the PDF: '+err.message)}
@@ -598,7 +606,7 @@ $('setb').onclick=()=>document.body.classList.toggle('sopen');$('sclose').onclic
 /* help popup (uses the same box as the folding guide) */
 function helpBox(){const sec=(h,a)=>`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  $('htitle').textContent='Help';/*v*/
- $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 16. It turns your photos into a zine that prints on one sheet of paper and folds into a little book.</p>`
+ $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 17. It turns your photos into a zine that prints on one sheet of paper and folds into a little book.</p>`
  +sec('Getting started',[
   '<b>Add photos:</b> drag them onto "Drop photos here", or press <b>Choose files</b>. JPEG and PNG photos work. They go in order of their file names.',
   '<b>Change the order:</b> drag a page and drop it on another page. On a phone or tablet, press and hold a page until it lifts, then drag it onto the page where it should go. You can also tap the <b>◀ ▶</b> arrows on a page to move it one place.',
@@ -661,7 +669,7 @@ function aboutBox(){$('htitle').textContent='Welcome to Zine Maker';
 <p>No accounts or ads, and your photos never leave your device. It works on computers, phones and tablets.</p>
 <p>It's a non-commercial project, made for the love of DIY publishing. If it helped you make something, a coffee keeps the updates coming.</p>
 <p>${BMCL}</p>${FEEDBACK_EMAIL?`<p>Found a problem or have an idea? ${fbLink('✉ Send feedback')}.</p>`:''}
-<p style="font-size:16px;opacity:.8">New here? Press <b>? Help</b> any time for a guide. Zine Maker 2, version 16.</p>`;
+<p style="font-size:16px;opacity:.8">New here? Press <b>? Help</b> any time for a guide. Zine Maker 2, version 17.</p>`;
  $('hdone').textContent='Start making';WELC=true;$('help').hidden=false;$('help').querySelector('.box').scrollTop=0}
 let WELC=false;$('hdone').onclick=()=>{$('help').hidden=true;$('hdone').textContent='Got it';if(WELC){WELC=false;try{localStorage.setItem('zm_welcomed','1')}catch(x){}}};
 $('aboutbtn').onclick=aboutBox;
