@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zine Maker 2 · v10</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zine Maker 2 · v11</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#111;--paper:#f1ecdc;--card:#fffdf4;--bg:#d9d2bf;--red:#c4161c;--tw:'UI Typewriter','Special Elite','Courier New',monospace;--hd:'UI Headline',Anton,Impact,sans-serif;--mk:'UI Marker','Permanent Marker',cursive}
@@ -87,6 +87,7 @@ main{flex:1;min-width:0;overflow:auto;padding:30px 36px}
 .card .cvb{position:absolute;left:0;right:0;top:42%;text-align:center;font:22px var(--mk);color:#0008;pointer-events:none;z-index:2}
 #szl{display:flex;align-items:center;gap:10px;flex:none}
 .sclose,.monly{display:none}
+.bmc{display:inline-block;margin-top:5px;background:#5F7FFF;color:#fff;text-decoration:none;font-size:13px;padding:3px 8px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);opacity:1}.bmc:hover{background:#4a6af0}
 .ver{font-size:14px;opacity:.75;text-align:right;line-height:1.2}
 .safe{position:absolute;border:1.5px dashed #c4161cb0;pointer-events:none;z-index:2}body:not(.showsafe) .safe{display:none}
 body.tint .pg::after{content:'';position:absolute;inset:0;background:var(--pc);mix-blend-mode:multiply;pointer-events:none;z-index:2}
@@ -150,7 +151,7 @@ select:disabled{opacity:.55}
 <div id="app">
 <aside>
 <div class="sclose"><b>Settings</b><button id="sclose">Done</button></div>
-<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2<br>version 10</div></div>
+<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2 · v11<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
 <div><label>Paper</label><select id="paper"><option value="shop">Print shop (flat pages)</option><option value="letter">US Letter</option><option value="legal">US Legal</option><option value="tabloid">Tabloid</option><option value="a4">A4</option><option value="a3">A3</option></select></div>
 <div><label>Page size</label><select id="size"></select><div class="row" id="cust" style="margin-top:10px" hidden><input type="number" id="cw" step="any" min="1" aria-label="Width in inches"><input type="number" id="ch" step="any" min="1" aria-label="Height in inches"></div><div class="note" id="sznote" style="margin-top:8px" hidden>Home printer zines print as one folded sheet, exactly like the Folded sheet view. For other page sizes, choose Print shop.</div></div>
 <div id="orient"><label>Orientation</label><div class="row"><button id="port" class="on">Portrait</button><button id="land">Landscape</button></div></div>
@@ -164,14 +165,14 @@ select:disabled{opacity:.55}
 <div class="dl"><button id="setb" class="monly">⚙ Settings</button><button id="how" style="width:100%;margin-bottom:14px;height:50px">How to fold it</button><button class="hot" id="dl">Download PDF</button></div>
 </aside>
 <main>
-<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2<br>version 10</div></div>
+<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2 · v11<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
 <div id="drop">Drop photos here <button id="pick">Choose files</button><input type="file" id="file" multiple accept="image/jpeg,image/png" hidden></div>
 <div class="bar"><button id="blank">+ Blank page</button><button id="newp">New project</button><button id="helpbtn">? Help</button><span class="sp"></span><label class="plain" id="szl" hidden>Preview size <input type="range" id="sz" min="280" max="1800" step="10" value="800" style="width:130px"><button id="szfit" style="padding:4px 10px;font-size:15px">Fit screen</button></label><button data-v="pages" class="on">Pages</button><button data-v="sheet" id="sheetTab">Folded sheet</button></div>
 <p id="info"></p><div id="grid"></div>
 </main>
 </div>
 
-<div id="done" hidden><div class="box"><h2>PDF saved</h2><p id="dmsg"></p><button class="hot" id="dnew" style="height:56px;font-size:24px">Start new project</button><button id="dkeep" style="height:50px">Keep working on this one</button></div></div>
+<div id="done" hidden><div class="box"><h2>PDF saved</h2><p id="dmsg"></p><p style="font-size:16px">Made by PawPaw and free to use. If it helped, you can <a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">buy me a coffee ☕</a>.</p><button class="hot" id="dnew" style="height:56px;font-size:24px">Start new project</button><button id="dkeep" style="height:50px">Keep working on this one</button></div></div>
 <div id="help" hidden><div class="box"><h2 id="htitle"></h2><div id="hsteps"></div><button class="hot" id="hdone" style="height:56px;font-size:24px">Got it</button></div></div>
 <div id="ed" hidden><div class="box"><div id="edv"></div><div class="ctl">
 <div id="pc"><div class="row"><button id="rl">⟲ Rotate</button><button id="rr">Rotate ⟳</button></div>
@@ -524,7 +525,7 @@ $('setb').onclick=()=>document.body.classList.toggle('sopen');$('sclose').onclic
 /* help popup (uses the same box as the folding guide) */
 function helpBox(){const sec=(h,a)=>`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  $('htitle').textContent='Help';/*v*/
- $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 10. It turns your photos into an 8-page mini-zine that prints on one sheet of paper and folds into a little book.</p>`
+ $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 11. It turns your photos into an 8-page mini-zine that prints on one sheet of paper and folds into a little book.</p>`
  +sec('Getting started',[
   '<b>Add photos:</b> drag them onto "Drop photos here", or press <b>Choose files</b>. JPEG and PNG photos work. They go in order of their file names.',
   '<b>Change the order:</b> drag a page and drop it on another page. On a phone or tablet, tap the <b>◀ ▶</b> arrows on a page to move it.',
@@ -570,7 +571,7 @@ function helpBox(){const sec=(h,a)=>`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`
   '<b>More than 8 pages:</b> one sheet holds 8 pages. With more, the PDF has one page per sheet, and each sheet folds into its own mini-zine. Remove pages to keep it to one sheet.',
   '<b>A photo will not load:</b> only JPEG and PNG work. Save other photos as JPEG first.',
   '<b>Some text is missing in the PDF:</b> the built-in fonts cannot show every character. Add a font file that has those characters.'])
- +`<p>Your work is not saved. Download the PDF before you close this page.</p>`;
+ +`<p>Your work is not saved. Download the PDF before you close this page.</p><p>Zine Maker 2 is made by PawPaw and is free to use. If it helped you, <a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">buy me a coffee ☕</a>.</p>`;
  $('help').hidden=false;$('help').querySelector('.box').scrollTop=0}
 $('helpbtn').onclick=helpBox;
 $('how').onclick=()=>{guide();$('help').querySelector('.box').scrollTop=0};$('hdone').onclick=()=>$('help').hidden=true;
