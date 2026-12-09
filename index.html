@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zine Maker 2 · v18</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zine Maker 2 · v19</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#111;--paper:#f1ecdc;--card:#fffdf4;--bg:#d9d2bf;--red:#c4161c;--tw:'UI Typewriter','Special Elite','Courier New',monospace;--hd:'UI Headline',Anton,Impact,sans-serif;--mk:'UI Marker','Permanent Marker',cursive}
@@ -159,7 +159,7 @@ select:disabled{opacity:.55}
 <div id="app">
 <aside>
 <div class="sclose"><b>Settings</b><button id="sclose">Done</button></div>
-<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2 · v18<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
+<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2 · v19<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
 <div id="fmtrow"><label>Zine format</label><select id="fmt"><option value="mini8">8-page mini-zine (1 side, 1 cut)</option><option value="card4">4-page folded card (1 side, no cuts)</option><option value="half4">4-page half-fold booklet (2 sides, no cuts)</option><option value="tri6">6-page tri-fold (2 sides, no cuts)</option></select></div>
 <div><label>Paper</label><select id="paper"><option value="shop">Print shop (flat pages)</option><option value="letter">US Letter</option><option value="legal">US Legal</option><option value="tabloid">Tabloid</option><option value="a4">A4</option><option value="a3">A3</option></select></div>
 <div><label>Page size</label><select id="size"></select><div class="row" id="cust" style="margin-top:10px" hidden><input type="number" id="cw" step="any" min="1" aria-label="Width in inches"><input type="number" id="ch" step="any" min="1" aria-label="Height in inches"></div></div>
@@ -175,7 +175,7 @@ select:disabled{opacity:.55}
 <div class="dl"><button id="setb" class="monly">⚙ Settings</button><button id="how" style="width:100%;margin-bottom:14px;height:50px">How to fold it</button><button class="hot" id="dl">Download PDF</button></div>
 </aside>
 <main>
-<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2 · v18<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
+<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2 · v19<br>Made by PawPaw<br><a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a></div></div>
 <div id="drop">Drop photos here <button id="pick">Choose files</button><input type="file" id="file" multiple accept="image/*" hidden></div>
 <div class="bar"><button id="blank">+ Blank page</button><button id="newp">New project</button><button id="helpbtn">? Help</button><button id="aboutbtn">About</button><span class="sp"></span><label class="plain" id="szl" hidden>Preview size <input type="range" id="sz" min="280" max="1800" step="10" value="800" style="width:130px"><button id="szfit" style="padding:4px 10px;font-size:15px">Fit screen</button></label><button data-v="pages" class="on">Pages</button><button data-v="sheet" id="sheetTab">Folded sheet</button></div>
 <p id="info"></p><div id="grid"></div>
@@ -2914,7 +2914,7 @@ $('setb').onclick=()=>document.body.classList.toggle('sopen');$('sclose').onclic
 /* help popup (uses the same box as the folding guide) */
 function helpBox(){const sec=(h,a)=>`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  $('htitle').textContent='Help';/*v*/
- $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 18. It turns your photos into a zine that prints on one sheet of paper and folds into a little book.</p>`
+ $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 19. It turns your photos into a zine that prints on one sheet of paper and folds into a little book.</p>`
  +sec('Getting started',[
   '<b>Add photos:</b> drag them onto "Drop photos here", or press <b>Choose files</b>. JPEG and PNG photos work. They go in order of their file names.',
   '<b>QR code:</b> open a page, paste a link into <b>QR code on this page</b>, pick a size, and drag it where you want it. It prints as sharp black squares on a white box. Scan it with your phone after printing to make sure it works.',
@@ -2963,22 +2963,22 @@ function helpBox(){const sec=(h,a)=>`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`
   '<b>Two-sided formats print the back upside down:</b> print again and switch between "Flip on short edge" and "Flip on long edge" in your print settings.',
   '<b>A photo will not load:</b> JPEG and PNG work everywhere. Other kinds (like HEIC or WebP) are turned into JPEG if your browser can open them. If a photo still won\'t add, the tool tells you why. Save it as a JPEG and try again. Photos that live only online (Google Photos, iCloud) need to be saved to the device first.',
   '<b>Some text is missing in the PDF:</b> the built-in fonts cannot show every character. Add a font file that has those characters.'])
- +(FEEDBACK_EMAIL?`<p>Found a problem or have an idea for Zine Maker? ${fbLink('✉ Send feedback')}.</p>`:'')+`<p>Press <b>About</b> to see the welcome note again.</p><p>Your work is not saved. Download the PDF before you close this page.</p><p>Zine Maker 2 is made by PawPaw and is free to use. If it helped you, <a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">buy me a coffee ☕</a>.</p>`;
+ +(FEEDBACK_URL?`<p>Found a problem or have an idea for Zine Maker? ${fbLink('✉ Send feedback')}.</p>`:'')+`<p>Press <b>About</b> to see the welcome note again.</p><p>Your work is not saved. Download the PDF before you close this page.</p><p>Zine Maker 2 is made by PawPaw and is free to use. If it helped you, <a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">buy me a coffee ☕</a>.</p>`;
  $('help').hidden=false;$('help').querySelector('.box').scrollTop=0}
 $('helpbtn').onclick=helpBox;
 $('how').onclick=()=>{guide();$('help').querySelector('.box').scrollTop=0};
 $('dl').onclick=e=>download(e.target);
 fontOpts();setMode('zine');document.body.classList.add('showsafe');
 /* welcome / about popup: shown on the first visit, reopen from About or Help */
-const FEEDBACK_EMAIL=['dhgibson5150','gmail.com'].join(String.fromCharCode(64));/* built in code so it is not written plainly in the page */
+const FEEDBACK_URL='https://docs.google.com/forms/d/e/1FAIpQLSdJ4osTzgSo5cKwGzgG2t0czCHAv-CEtCfWaCpX__dUcnNl_g/viewform';/* PawPaw's Google Form: answers go to a Google Sheet */
 const BMCL='<a class="bmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a>';
-const fbLink=t=>FEEDBACK_EMAIL?`<a href="mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent('Zine Maker feedback')}">${t}</a>`:'';
+const fbLink=t=>FEEDBACK_URL?`<a href="${FEEDBACK_URL}" target="_blank" rel="noopener">${t}</a>`:'';
 function aboutBox(){$('htitle').textContent='Welcome to Zine Maker';
  $('hsteps').innerHTML=`<p>Hi, I'm PawPaw. I make Zine Maker, a free tool that turns your photos and words into a zine you can print at home on one sheet of regular printer paper.</p>
 <p>No accounts or ads, and your photos never leave your device. It works on computers, phones and tablets.</p>
 <p>It's a non-commercial project, made for the love of DIY publishing. If it helped you make something, a coffee keeps the updates coming.</p>
-<p>${BMCL}</p>${FEEDBACK_EMAIL?`<p>Found a problem or have an idea? ${fbLink('✉ Send feedback')}.</p>`:''}
-<p style="font-size:16px;opacity:.8">New here? Press <b>? Help</b> any time for a guide. Zine Maker 2, version 18.</p>`;
+<p>${BMCL}</p>${FEEDBACK_URL?`<p>Found a problem or have an idea? ${fbLink('✉ Send feedback')}.</p>`:''}
+<p style="font-size:16px;opacity:.8">New here? Press <b>? Help</b> any time for a guide. Zine Maker 2, version 19.</p>`;
  $('hdone').textContent='Start making';WELC=true;$('help').hidden=false;$('help').querySelector('.box').scrollTop=0}
 let WELC=false;$('hdone').onclick=()=>{$('help').hidden=true;$('hdone').textContent='Got it';if(WELC){WELC=false;try{localStorage.setItem('zm_welcomed','1')}catch(x){}}};
 $('aboutbtn').onclick=aboutBox;
