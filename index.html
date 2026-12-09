@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zine Maker 2 · v21</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>Zine Maker 2 · v22</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#111;--paper:#f1ecdc;--card:#fffdf4;--bg:#d9d2bf;--red:#c4161c;--tw:'UI Typewriter','Special Elite','Courier New',monospace;--hd:'UI Headline',Anton,Impact,sans-serif;--mk:'UI Marker','Permanent Marker',cursive}
@@ -85,6 +85,11 @@ main{flex:1;min-width:0;overflow:auto;padding:30px 36px}
 #fbk .box{flex-direction:column;width:min(560px,94vw);gap:12px;max-height:none}#fbk h2{margin:0;font:34px var(--hd);letter-spacing:.04em;text-transform:uppercase}
 #fbt{width:100%;box-sizing:border-box;font:18px var(--tw);padding:10px;border:2px solid var(--ink);background:#fffdf4;resize:vertical}
 .fbrow{text-align:right;font-size:14px;margin-top:-6px}#fbk .row button{flex:1}
+#fbk,#ed,#help,#done{bottom:var(--kb,0px)!important}
+body.kbopen #fbk,body.kbopen #ed{align-items:flex-start}
+body.kbopen .dl{display:none!important}
+body.kbopen #edv{position:static!important}
+@media (max-width:900px){body.kbopen aside{bottom:var(--kb,0px)!important;max-height:calc(var(--vvh,100vh) - 16px)!important}}
 #toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:95;background:var(--ink);color:#f4f1e6;padding:12px 20px;font-size:18px;border:2px solid #f4f1e6;box-shadow:4px 4px 0 #0006;max-width:90vw;text-align:center}
 #help .box{flex-direction:column;width:min(720px,94vw);overflow:auto;gap:14px}
 #help h2{margin:0;font:42px var(--hd);letter-spacing:.06em;text-transform:uppercase}
@@ -168,7 +173,7 @@ select:disabled{opacity:.55}
 <div id="app">
 <aside>
 <div class="sclose"><b>Settings</b><button id="sclose">Done</button></div>
-<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2 · v21<br>Made by PawPaw</div></div>
+<div class="hd"><div class="ttl" id="modeTitle">Zine</div><div class="ver">Zine Maker 2 · v22<br>Made by PawPaw</div></div>
 <div id="fmtrow"><label>Zine format</label><select id="fmt"><option value="mini8">8-page mini-zine (1 side, 1 cut)</option><option value="card4">4-page folded card (1 side, no cuts)</option><option value="half4">4-page half-fold booklet (2 sides, no cuts)</option><option value="tri6">6-page tri-fold (2 sides, no cuts)</option></select></div>
 <div><label>Paper</label><select id="paper"><option value="shop">Print shop (flat pages)</option><option value="letter">US Letter</option><option value="legal">US Legal</option><option value="tabloid">Tabloid</option><option value="a4">A4</option><option value="a3">A3</option></select></div>
 <div><label>Page size</label><select id="size"></select><div class="row" id="cust" style="margin-top:10px" hidden><input type="number" id="cw" step="any" min="1" aria-label="Width in inches"><input type="number" id="ch" step="any" min="1" aria-label="Height in inches"></div></div>
@@ -184,7 +189,7 @@ select:disabled{opacity:.55}
 <div class="dl"><button id="setb" class="monly">⚙ Settings</button><button id="how" style="width:100%;margin-bottom:14px;height:50px">How to fold it</button><button class="hot" id="dl">Download PDF</button></div>
 </aside>
 <main>
-<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2 · v21<br>Made by PawPaw</div></div>
+<div class="mhd" style="display:none;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="ttl" style="font-size:30px">Zine</div><div class="ver">Zine Maker 2 · v22<br>Made by PawPaw</div></div>
 <div id="drop"><button class="dfb" id="fbopen" type="button">✉ Feedback</button><span class="dmid">Drop photos here <button id="pick">Choose files</button></span><a class="bmc dbmc" href="https://buymeacoffee.com/5150PawPaw" target="_blank" rel="noopener">☕ Buy me a coffee</a><input type="file" id="file" multiple accept="image/*" hidden></div>
 <div class="bar"><button id="blank">+ Blank page</button><button id="newp">New project</button><button id="helpbtn">? Help</button><button id="aboutbtn">About</button><span class="sp"></span><label class="plain" id="szl" hidden>Preview size <input type="range" id="sz" min="280" max="1800" step="10" value="800" style="width:130px"><button id="szfit" style="padding:4px 10px;font-size:15px">Fit screen</button></label><button data-v="pages" class="on">Pages</button><button data-v="sheet" id="sheetTab">Folded sheet</button></div>
 <p id="info"></p><div id="grid"></div>
@@ -371,6 +376,18 @@ $('gap').onchange=()=>{G=+$('gap').value||0;edv()};
 ['bg','bleed'].forEach(i=>$(i).onchange=render);
 $('fit').onchange=()=>{items.forEach(it=>{if(!it.fit){it.z=1;it.px=it.py=.5}});render()};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+/* keep the box you are typing in above the on-screen keyboard (phones and tablets) */
+(function(){const vv=window.visualViewport,rs=document.documentElement.style;let base=innerHeight,bw=innerWidth;
+ const typing=el=>el&&(el.tagName=='TEXTAREA'||(el.tagName=='INPUT'&&!['range','color','checkbox','radio','file','button','submit'].includes(el.type)));
+ function show(){const a=document.activeElement;if(!typing(a))return;const top=vv?vv.offsetTop:0,bot=top+(vv?vv.height:innerHeight),r=a.getBoundingClientRect();
+  if(r.bottom>bot-10||r.top<top+10){try{a.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){a.scrollIntoView()}}}
+ function upd(){const h=vv?vv.height:innerHeight;if(innerWidth!=bw){bw=innerWidth;base=innerHeight}if(!document.body.classList.contains('kbopen'))base=Math.max(base,innerHeight);
+  const kb=vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0;rs.setProperty('--kb',kb+'px');rs.setProperty('--vvh',h+'px');
+  const open=typing(document.activeElement)&&base-h>120;document.body.classList.toggle('kbopen',open);if(open)setTimeout(show,50)}
+ if(vv){vv.addEventListener('resize',upd);vv.addEventListener('scroll',upd)}addEventListener('resize',upd);
+ document.addEventListener('focusin',e=>{if(typing(e.target)){setTimeout(upd,300);setTimeout(show,350);setTimeout(upd,800);setTimeout(show,850)}});
+ document.addEventListener('focusout',()=>setTimeout(upd,200));
+})();
 /* QR codes: qrcode-generator by Kazuhiko Arase, MIT license */
 //---------------------------------------------------------------------
 //
@@ -2929,7 +2946,7 @@ $('setb').onclick=()=>document.body.classList.toggle('sopen');$('sclose').onclic
 /* help popup (uses the same box as the folding guide) */
 function helpBox(){const sec=(h,a)=>`<h3>${h}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  $('htitle').textContent='Help';/*v*/
- $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 21. It turns your photos into a zine that prints on one sheet of paper and folds into a little book.</p>`
+ $('hsteps').innerHTML=`<p>This is Zine Maker 2, version 22. It turns your photos into a zine that prints on one sheet of paper and folds into a little book.</p>`
  +sec('Getting started',[
   '<b>Add photos:</b> drag them onto "Drop photos here", or press <b>Choose files</b>. JPEG and PNG photos work. They go in order of their file names.',
   '<b>QR code:</b> open a page, paste a link into <b>QR code on this page</b>, pick a size, and drag it where you want it. It prints as sharp black squares on a white box. Scan it with your phone after printing to make sure it works.',
@@ -2991,7 +3008,7 @@ function openFb(){$('help').hidden=true;$('fbk').hidden=false;$('fbt').focus();f
 function fbCount(){const n=$('fbt').value.length;$('fbc').textContent=n+' / 500';$('fbs').disabled=!$('fbt').value.trim()}
 $('fbt').oninput=fbCount;$('fbx').onclick=()=>$('fbk').hidden=true;$('fbopen').onclick=openFb;
 $('fbs').onclick=async()=>{const msg=$('fbt').value.trim().slice(0,500);if(!msg)return;const b=$('fbs');b.disabled=true;b.textContent='Sending…';
- const body=new URLSearchParams();body.append(FEEDBACK_FIELD,msg+'\n\n— sent from Zine Maker 2 v21, '+(navigator.userAgent||'').slice(0,160));
+ const body=new URLSearchParams();body.append(FEEDBACK_FIELD,msg+'\n\n— sent from Zine Maker 2 v22, '+(navigator.userAgent||'').slice(0,160));
  try{await fetch(FEEDBACK_URL,{method:'POST',mode:'no-cors',body});$('fbt').value='';$('fbk').hidden=true;toast('Thank you! Your message was sent.')}
  catch(x){toast('Could not send. Check your internet connection and try again.')}
  b.textContent='Send';fbCount()};
@@ -3003,7 +3020,7 @@ function aboutBox(){$('htitle').textContent='Welcome to Zine Maker';
 <p>No accounts or ads, and your photos never leave your device. It works on computers, phones and tablets.</p>
 <p>It's a non-commercial project, made for the love of DIY publishing. If it helped you make something, a coffee keeps the updates coming.</p>
 <p>${BMCL}</p>${FEEDBACK_URL?`<p>Found a problem or have an idea? ${fbLink('✉ Send feedback')}.</p>`:''}
-<p style="font-size:16px;opacity:.8">New here? Press <b>? Help</b> any time for a guide. Zine Maker 2, version 21.</p>`;
+<p style="font-size:16px;opacity:.8">New here? Press <b>? Help</b> any time for a guide. Zine Maker 2, version 22.</p>`;
  $('hdone').textContent='Start making';WELC=true;$('help').hidden=false;$('help').querySelector('.box').scrollTop=0}
 let WELC=false;$('hdone').onclick=()=>{$('help').hidden=true;$('hdone').textContent='Got it';if(WELC){WELC=false;try{localStorage.setItem('zm_welcomed','1')}catch(x){}}};
 $('aboutbtn').onclick=aboutBox;
