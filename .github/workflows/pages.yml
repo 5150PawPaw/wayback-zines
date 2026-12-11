@@ -1,6 +1,7 @@
 name: Publish website
 on:
   push:
+    branches: [claude/project-thread-l36fpj]
   workflow_dispatch:
 permissions:
   contents: read
