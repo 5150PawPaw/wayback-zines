@@ -1,6 +1,6 @@
-# Zine Maker
+# Wayback Zines
 
-Zine Maker, made by PawPaw.
+Wayback Zines, made by PawPaw.
 
 Turn your photos and words into a one-sheet, 8-page mini zine you can print at home and fold.
 
