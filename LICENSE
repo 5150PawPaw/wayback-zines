@@ -1,0 +1,14 @@
+Copyright (c) 2026 PawPaw. All rights reserved.
+
+Wayback Zines, including its code, design, text and name, belongs to PawPaw.
+
+You are welcome to use the Wayback Zines website (https://5150pawpaw.github.io/zine-maker/)
+for free to make your own zines, and the zines you make are yours.
+
+You may not copy, change, republish, host elsewhere, or sell the Wayback Zines
+software or any part of it without written permission from PawPaw.
+
+Third-party parts included in the tool keep their own licenses, listed under
+"Credits" in README.md: pdf-lib, fontkit and qrcode-generator (MIT License),
+the Anton font (SIL Open Font License 1.1), and the Permanent Marker and
+Special Elite fonts (Apache License 2.0).
