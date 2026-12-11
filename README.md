@@ -4,7 +4,7 @@ Wayback Zines, made by PawPaw.
 
 Turn your photos and words into a fold-up mini zine from one sheet of paper. Print it at home, fold it, and you're done.
 
-**Open it here:** https://5150pawpaw.github.io/zine-maker/
+**Open it here:** https://5150pawpaw.github.io/wayback-zines/
 
 Everything runs in your browser. Your photos are not uploaded anywhere, and the finished PDF downloads straight to your device. It works on computers, phones and tablets.
 
